@@ -15,11 +15,20 @@ export default defineNuxtConfig({
   devServer: {
     port: 10020,
   },
-  modules: ["@unocss/nuxt", "@nuxt/scripts", "@nuxt/icon"],
+  modules: ["@unocss/nuxt", "@nuxt/scripts", "@nuxt/icon", "@nuxt/content", "@vueuse/nuxt"],
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: "github-dark",
+        },
+      },
+    },
+  },
   routeRules: {
     // "/api/*": { cache: { maxAge: 10 * 60 } },
   },
   runtimeConfig: {
-    mongodbUri: "mongodb://sunav:G4chenyesjk@122.51.0.124:27017/sunav",
+
   },
 });

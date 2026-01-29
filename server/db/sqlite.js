@@ -18,53 +18,54 @@ export function connectDB() {
 }
 
 function initTables() {
-  // Nav 表
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS navs (
-      id TEXT PRIMARY KEY,
-      name TEXT,
-      icon TEXT,
-      sort INTEGER DEFAULT 0,
-      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    );
-    CREATE INDEX IF NOT EXISTS idx_navs_sort ON navs(sort);
-  `)
-
-  // Category 表
+  // Categories 表 - 自关联实现2层分类
   db.exec(`
     CREATE TABLE IF NOT EXISTS categories (
       id TEXT PRIMARY KEY,
-      pid TEXT,
-      name TEXT,
+      parent_id TEXT,
+      name TEXT NOT NULL,
+      icon TEXT,
+      description TEXT,
       sort INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (parent_id) REFERENCES categories(id) ON DELETE CASCADE
     );
-    CREATE INDEX IF NOT EXISTS idx_categories_pid ON categories(pid);
+    CREATE INDEX IF NOT EXISTS idx_categories_parent_id ON categories(parent_id);
     CREATE INDEX IF NOT EXISTS idx_categories_sort ON categories(sort);
   `)
 
-  // Link 表
+  // Websites 表 - 存储网址信息
   db.exec(`
-    CREATE TABLE IF NOT EXISTS links (
+    CREATE TABLE IF NOT EXISTS websites (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      pid TEXT,
-      cid TEXT,
+      category_id TEXT NOT NULL,
       title TEXT NOT NULL,
       href TEXT NOT NULL,
-      desc TEXT,
+      icon TEXT,
+      description TEXT,
       detail TEXT,
       tags TEXT,
-      is_utm INTEGER DEFAULT 0,
       views INTEGER DEFAULT 0,
       sort INTEGER DEFAULT 0,
       visible INTEGER DEFAULT 1,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_websites_category_id ON websites(category_id);
+    CREATE INDEX IF NOT EXISTS idx_websites_sort ON websites(sort);
+    CREATE INDEX IF NOT EXISTS idx_websites_visible ON websites(visible);
+  `)
+
+  // Admins 表 - 管理员账号
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS admins (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT UNIQUE NOT NULL,
+      password TEXT NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
-    CREATE INDEX IF NOT EXISTS idx_links_pid ON links(pid);
-    CREATE INDEX IF NOT EXISTS idx_links_cid ON links(cid);
-    CREATE INDEX IF NOT EXISTS idx_links_sort ON links(sort);
   `)
 }

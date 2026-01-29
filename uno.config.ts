@@ -6,9 +6,9 @@ import presetRemToPx from "@unocss/preset-rem-to-px";
 export default defineConfig({
   presets: [
     presetMini(),
-    presetRemToPx({
-      baseFontSize: 4,
-    }),
+    // presetRemToPx({
+    //   baseFontSize: 4,
+    // }),
   ],
   shortcuts: {
     "inner-content": "max-w-[--width-layout] mx-auto px-14",

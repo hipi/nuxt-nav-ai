@@ -1,16 +1,13 @@
 <template>
-  <LayoutBanner />
-  <LayoutHeader />
-  <!-- main -->
-  <main class="min-h-[calc(100vh_-_var(--height-header))]">
-    <slot />
-  </main>
+  <div class="min-h-screen bg-[var(--color-bg)]">
+    <LayoutHeader />
+    
+    <!-- 主内容区 - 添加顶部间距给固定头部 -->
+    <main class="pt-[var(--height-header)]">
+      <slot />
+    </main>
 
-  <!-- border -->
-  <div class="flex items-end w-full">
-    <div class="w-full border-t border-t-[--color-border] border-solid"></div>
-    <img class="block mx-10" width="20" src="/images/logo-icon.webp" alt="" />
-    <div class="w-full border-t border-t-[--color-border] border-solid"></div>
+    <!-- 页脚 -->
+    <LayoutFooter />
   </div>
-  <LayoutFooter />
 </template>

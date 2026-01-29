@@ -1,18 +1,69 @@
+/* 浅色主题 (默认) */
 :root {
-  /* my */
-  --color-primary: #5961f9;
+  /* 品牌色 - 渐变 */
+  --color-primary: #6366F1;
+  --color-primary-light: #8B5CF6;
+  --color-primary-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
 
-  --height-header: 60px;
+  /* 背景色 */
+  --color-bg: #F8FAFC;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-glass: rgba(255, 255, 255, 0.7);
+  
+  /* 文字色 */
+  --color-text: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-inverse: #F1F5F9;
 
-  --width-layout: 1600px;
+  /* 边框 */
+  --color-border: #E2E8F0;
+  --color-border-light: rgba(255, 255, 255, 0.2);
 
-  --color-border: #e2e8f0;
+  /* 功能色 */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
 
-  --color-text: #314158;
-  --color-text-highlighted: #0f172b;
-  --color-text-muted: #62748e;
-  --color-bg: #fff;
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+  /* 布局 */
+  --height-header: 72px;
+  --width-layout: 1440px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 
   /* unocss */
   --un-default-border-color: var(--color-border);
+}
+
+/* 深色主题 */
+.dark {
+  /* 背景色 */
+  --color-bg: #0F172A;
+  --color-bg-elevated: #1E293B;
+  --color-bg-glass: rgba(30, 41, 59, 0.7);
+
+  /* 文字色 */
+  --color-text: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #1E293B;
+
+  /* 边框 */
+  --color-border: #334155;
+  --color-border-light: rgba(255, 255, 255, 0.1);
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
