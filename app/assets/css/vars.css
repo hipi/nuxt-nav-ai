@@ -1,0 +1,18 @@
+:root {
+  /* my */
+  --color-primary: #5961f9;
+
+  --height-header: 60px;
+
+  --width-layout: 1600px;
+
+  --color-border: #e2e8f0;
+
+  --color-text: #314158;
+  --color-text-highlighted: #0f172b;
+  --color-text-muted: #62748e;
+  --color-bg: #fff;
+
+  /* unocss */
+  --un-default-border-color: var(--color-border);
+}

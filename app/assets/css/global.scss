@@ -1,0 +1,14 @@
+@use "./vars.css" as *;
+@use "@unocss/reset/tailwind-compat.css";
+
+html {
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+#sunav {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
